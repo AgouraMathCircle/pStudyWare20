@@ -64,6 +64,7 @@ import SystemAdminHeader, { SystemAdminRoleHeaderSpacer } from "./SystemAdminHea
 import SystemAdminSessionListPagination from "./SystemAdminSessionListPagination";
 import SortableHeader from "../Common/SortableHeader";
 import studentWaitingListService from "../../../services/studentWaitingListService";
+import registrationLookupService from "../../../services/registrationLookupService";
 import { getSystemAdminPortalBase } from "../../../utils/systemAdminPortalPaths";
 import "../../../styles/StudentWaitingList.css";
 
@@ -557,17 +558,9 @@ const StudentWaitingList = () => {
 
   const username = user?.email || user?.username || "";
 
-  const sessionSelectOptions = useMemo(() => {
-    const options = [...sessionOptions];
-    const currentSession = form.session?.trim();
-    if (
-      currentSession &&
-      !options.some((option) => option.value === currentSession)
-    ) {
-      options.unshift({ value: currentSession, label: currentSession });
-    }
-    return options;
-  }, [sessionOptions, form.session]);
+  // Only current Semester / NextSemester (full names) from the API; never inject a raw
+  // session code that isn't one of them.
+  const sessionSelectOptions = sessionOptions;
 
   const chapterSelectIds = useMemo(
     () =>
@@ -661,10 +654,13 @@ const StudentWaitingList = () => {
 
   const loadSessionOptions = async () => {
     try {
-      const res = await studentWaitingListService.getActiveSessionOptions();
-      const options = res?.sessionOptions ?? res?.SessionOptions;
-      if (res?.isSuccess && Array.isArray(options)) {
-        const mapped = mapWaitingListSessionOptions(options);
+      // Same list the student chose from at registration: current Semester and
+      // NextSemester, labelled with their full names.
+      const semesters = await registrationLookupService.getSemesters();
+      if (Array.isArray(semesters)) {
+        const mapped = mapWaitingListSessionOptions(
+          semesters.map((s) => ({ value: s.id, label: s.name })),
+        );
         setSessionOptions(mapped);
         setForm((f) =>
           f.session || mapped.length === 0
@@ -824,11 +820,12 @@ const StudentWaitingList = () => {
       chapterID,
       location: locationCode,
       originalLocation: locationCode,
-      session:
-        parsed.session ||
-        row.eventSession ||
-        sessionOptions[0]?.value ||
-        "",
+      session: (() => {
+        const stored = String(parsed.session || row.eventSession || "").trim();
+        return sessionOptions.some((option) => option.value === stored)
+          ? stored
+          : "";
+      })(),
       class: classCode,
       section: waitingListDefaultSection(classCode, chapterID),
       applicationStatus: waitingListApplicationStatus(row.applicationStatus),

@@ -389,7 +389,7 @@ namespace pStudyWare20.Repository.Implementations
 
         /// <summary>
         /// Active session options from AMC_tblLookupSemester:
-        /// current Semester and LastSemester only (legacy drSession).
+        /// current Semester and NextSemester only, labelled with their full names.
         /// </summary>
         public async Task<StudentWaitingListSessionOptionsResponse> GetActiveSessionOptionsAsync()
         {
@@ -421,8 +421,9 @@ namespace pStudyWare20.Repository.Implementations
                 }
 
                 var options = new List<StudentWaitingListSessionOption>();
+                // Review Application offers exactly the current Semester and NextSemester, by full name.
                 AddSessionOption(options, ReadTrimmedString(reader, "Semester"), ReadTrimmedString(reader, "SemesterName"));
-                AddSessionOption(options, ReadTrimmedString(reader, "LastSemester"), ReadTrimmedString(reader, "LastSemesterName"));
+                AddSessionOption(options, ReadTrimmedString(reader, "NextSemester"), ReadTrimmedString(reader, "NextSemesterName"));
 
                 return new StudentWaitingListSessionOptionsResponse
                 {
