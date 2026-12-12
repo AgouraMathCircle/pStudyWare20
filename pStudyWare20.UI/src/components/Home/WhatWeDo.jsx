@@ -126,7 +126,7 @@ const WhatWeDo = () => {
                 <br />
                 12/05/2026 : 2.00 - 5.00 PM (SATURDAY)
                 <br />
-                12/19/2026 : 12.00 - 5.00 PM FINAL EXAM
+                12/19/2026 : 2.00 - 4.00 PM FINAL EXAM
               </Box>
             </Box>
           </Box>

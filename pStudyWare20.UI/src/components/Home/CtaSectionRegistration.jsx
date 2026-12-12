@@ -89,8 +89,8 @@ const CtaSection = () => {
             >
               <Typography className="cta-badge">Agoura Math Circle</Typography>
               <Typography variant="h2" className="cta-title">
-                AMC&apos;s Fall Semester 2026 starts on Saturday, August 29,
-                2026.
+                AMC&apos;s Spring Semester 2027 starts on Saturday, January 9,
+                2027.
               </Typography>
               <Button
                 className="cta-primary-button"

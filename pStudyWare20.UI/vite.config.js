@@ -85,6 +85,7 @@ export default defineConfig({
     port: 3000,
     host: true,
     proxy: {
+      "^/pstudyware/Documents/Statements/": "http://localhost:5281",
       "/api": {
         target: "http://localhost:5281",
         changeOrigin: true,
