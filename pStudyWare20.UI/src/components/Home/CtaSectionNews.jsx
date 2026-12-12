@@ -33,7 +33,7 @@ const newsItems = [
   },
   {
     subtitle: "Math Circle",
-    title: "AMC Fall semester starts on Aug 29, 2026",
+    title: "AMC Spring semester starts on Jan 9, 2027",
   },
   {
     subtitle: "Agoura Engineering Circle",

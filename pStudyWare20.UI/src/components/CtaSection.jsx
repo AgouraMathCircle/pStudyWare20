@@ -98,7 +98,7 @@ const CtaSection = () => {
     },
     {
       subtitle: "Math Circle",
-      title: "AMC Fall semester starts on 29 Aug, 2026",
+      title: "AMC Spring semester starts on Jan 9, 2027",
     },
     {
       subtitle: "Agoura Engineering Circle",
@@ -172,7 +172,7 @@ const CtaSection = () => {
                     },
                   }}
                 >
-                  AMC's Fall Semester {currentYear} starts on Saturday, August 29, {currentYear}.
+                  AMC&apos;s Spring Semester 2027 starts on Saturday, January 9, 2027.
                 </Typography>
                 <Button
                   variant="contained"

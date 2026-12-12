@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
 using pStudyWare20.Services.Interfaces;
@@ -18,6 +19,25 @@ namespace pStudyWare20.API.Controllers
         public DonateController(IDonateService donateService)
         {
             _donateService = donateService ?? throw new ArgumentNullException(nameof(donateService));
+        }
+
+        [AllowAnonymous]
+        [HttpGet("/pstudyware/Documents/Statements/AMC PnL {year:range(2016,2025)}.pdf")]
+        [HttpHead("/pstudyware/Documents/Statements/AMC PnL {year:range(2016,2025)}.pdf")]
+        public IActionResult GetFinancialStatement(
+            int year,
+            [FromServices] IWebHostEnvironment environment,
+            [FromServices] IConfiguration configuration)
+        {
+            var legacyRoot = configuration["DocumentStorage:LegacyWebRootPath"] ?? "pStudyWare";
+            var statementsPath = configuration["DocumentStorage:FinancialStatementsPath"]
+                ?? Path.Combine(legacyRoot, "Documents", "Statements");
+            var filePath = Path.GetFullPath(Path.Combine(
+                environment.ContentRootPath, statementsPath, $"AMC PnL {year}.pdf"));
+
+            return System.IO.File.Exists(filePath)
+                ? PhysicalFile(filePath, "application/pdf", enableRangeProcessing: true)
+                : NotFound();
         }
 
         /// <summary>

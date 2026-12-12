@@ -157,52 +157,36 @@ const mathCompetitionResources = [
 
 const satActPrepResources = [
   {
-    text: "SAT Prep Black Book. Buy ONLINE",
-    href: "https://www.amazon.com/SAT-Prep-Black-Book-Strategies/dp/0692916164/ref=sr_1_10?ie=UTF8&qid=1533187048&sr=8-10&keywords=SAT+Reading1",
-  },
-  {
-    text: "The Complete Guide to SAT Reading. Buy ONLINE",
-    href: "https://www.amazon.com/Critical-Reader-3rd-Complete-Reading/dp/0997517875/ref=pd_bxgy_14_img_3?_encoding=UTF8&pd_rd_i=0997517875&pd_rd_r=YKB2NZC2JXGCYFHNK5Q8&pd_rd_w=KMQj6&pd_rd_wg=aD72B&psc=1&refRID=YKB2NZC2JXGCYFHNK5Q8",
+    text: "The Critical Reader: The Complete Guide to SAT Reading (6th Edition). Buy ONLINE",
+    href: "https://www.amazon.com/dp/B0F251W1PB",
   },
   {
     text: "The College Panda's SAT Writing. Buy ONLINE",
-    href: "https://www.amazon.com/gp/product/0989496430/ref=oh_aui_detailpage_o08_s00?ie=UTF8&psc=1",
+    href: "https://www.amazon.com/dp/098949649X",
   },
   {
-    text: "Dr. Jang's SAT 800 Math Workbook. Buy ONLINE",
-    href: "https://www.amazon.com/Dr-Jangs-Math-Workbook-2018/dp/1548123196/ref=sr_1_3?s=books&ie=UTF8&qid=1533187371&sr=1-3&keywords=sat+800+math",
+    text: "The College Panda's SAT Math. Buy ONLINE",
+    href: "https://www.amazon.com/dp/1733192735",
   },
   {
-    text: "The College Panda's SAT Essay. Buy ONLINE",
-    href: "https://www.amazon.com/College-Pandas-SAT-Essay-Battle-tested/dp/0989496465/ref=sr_1_3?s=books&ie=UTF8&qid=1533188435&sr=1-3&keywords=sat+essay",
-  },
-  {
-    text: "ACT Prep Black Book. Buy ONLINE",
-    href: "https://www.amazon.com/ACT-Prep-Black-Book-Strategies/dp/0692078398/ref=tmm_pap_swatch_0?_encoding=UTF8&qid=1533187659&sr=8-1-spons",
-  },
-  {
-    text: "The Official ACT Prep Guide. Buy ONLINE",
-    href: "https://www.amazon.com/dp/1119508061?aaxitk=YRhUKyTjRghmIHpXHnGiQg&pd_rd_i=1119508061&pf_rd_m=ATVPDKIKX0DER&pf_rd_p=3930100107420870094&pf_rd_s=desktop-sx-top-slot&pf_rd_t=301&pf_rd_i=act&hsa_cr_id=1095773070001&sb-ci-n=asinImage&sb-ci-v=https%3A%2F%2Fimages-na.ssl-images-amazon.com%2Fimages%2FI%2F51HswhGlNEL.jpg&sb-ci-a=1119508061",
-  },
-  {
-    text: "For the Love of ACT Science. Buy ONLINE",
-    href: "https://www.amazon.com/Love-ACT-Science-innovative-standardized/dp/0996832203/ref=sr_1_3?s=books&ie=UTF8&qid=1533187810&sr=1-3&keywords=act+science+prep+book+2018",
+    text: "The College Panda's 10 Practice Tests for the SAT Math. Buy ONLINE",
+    href: "https://www.amazon.com/dp/0989496449",
   },
   {
     text: "The College Panda's ACT English. Buy ONLINE",
-    href: "https://www.amazon.com/College-Pandas-ACT-English-Advanced/dp/0989496406/ref=sr_1_4?s=books&ie=UTF8&qid=1533187902&sr=1-4&keywords=act+english",
+    href: "https://www.amazon.com/dp/0989496406",
   },
   {
-    text: "Dr. Jang's SAT* 800 Physics Subject Test. Buy ONLINE",
-    href: "https://www.amazon.com/Dr-Jangs-Physics-Subject-Test/dp/1532874987/ref=pd_sim_14_10?_encoding=UTF8&pd_rd_i=1532874987&pd_rd_r=D8N6A10RVSSVN4G0JY81&pd_rd_w=hqkUZ&pd_rd_wg=TNvMJ&psc=1&refRID=D8N6A10RVSSVN4G0JY81",
+    text: "The College Panda's ACT Math. Buy ONLINE",
+    href: "https://www.amazon.com/dp/0989496473",
   },
   {
-    text: "Dr. Jang's SAT 800 Chemistry Subject. Buy ONLINE",
-    href: "https://www.amazon.com/Dr-Jangs-Chemistry-Subject-Test/dp/1515216411/ref=pd_sim_14_8?_encoding=UTF8&pd_rd_i=1515216411&pd_rd_r=18W6H3RYRD0ZJ31GB11C&pd_rd_w=ICsrW&pd_rd_wg=7QYzG&psc=1&refRID=18W6H3RYRD0ZJ31GB11C",
+    text: "The Complete Guide to ACT Reading (3rd Edition). Buy ONLINE",
+    href: "https://www.amazon.com/dp/B0FYNNS1FH",
   },
   {
-    text: "SAT II Mathematics level 2. Buy ONLINE",
-    href: "https://www.amazon.com/SAT-II-Mathmatics-level-Designed/dp/1523381531/ref=pd_sim_14_6?_encoding=UTF8&pd_rd_i=1523381531&pd_rd_r=1QF3YFH8BQ1XT7HZD106&pd_rd_w=ZbUsn&pd_rd_wg=I1UAM&psc=1&refRID=1QF3YFH8BQ1XT7HZD106",
+    text: "The Official ACT Prep Guide 2026–2027. Buy ONLINE",
+    href: "https://www.amazon.com/dp/1394405510",
   },
 ];
 

@@ -25,6 +25,7 @@ import {
   KeyboardArrowUp,
 } from "@mui/icons-material";
 import { donateService, donorService } from "../services";
+import { getPublicDocumentUrl } from "../utils/config";
 import "../styles/Donate.css";
 // Import images from src/assets
 import pageHeaderImg from "../assets/images/about/page-header.jpg";
@@ -32,6 +33,18 @@ import donateButtonImg from "../assets/images/donate_button.jpg";
 import boxImg from "../assets/images/donatebox.png";
 import Sponsors from "./common/Sponsors";
 import paymentOptionsImg from "../assets/images/paymentOptions.png";
+
+const financialReportYears = [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016];
+
+const getFinancialStatementUrl = (year) => {
+  const path = getPublicDocumentUrl(`Statements/AMC PnL ${year}.pdf`);
+  if (import.meta.env.DEV || import.meta.env.VITE_PUBLIC_DOCUMENTS_URL) {
+    return path;
+  }
+
+  const apiUrl = import.meta.env.VITE_API_URL || "https://api.agouramathcircle.org";
+  return new URL(path, new URL(apiUrl, window.location.origin)).href;
+};
 
 const Donate = () => {
   const [donorsData, setDonorsData] = useState({
@@ -42,20 +55,6 @@ const Donate = () => {
   const [donorsLoading, setDonorsLoading] = useState(true);
   const [donorsError, setDonorsError] = useState(null);
   const [expandedYear, setExpandedYear] = useState("current");
-
-  // Financial reports data
-  const financialReports = [
-    { year: "2025", link: "/pstudyware/Documents/Statements/AMC PnL 2025.pdf" },
-    { year: "2024", link: "/pstudyware/Documents/Statements/AMC PnL 2024.pdf" },
-    { year: "2023", link: "/pstudyware/Documents/Statements/AMC PnL 2023.pdf" },
-    { year: "2022", link: "/pstudyware/Documents/Statements/AMC PnL 2022.pdf" },
-    { year: "2021", link: "/pstudyware/Documents/Statements/AMC PnL 2021.pdf" },
-    { year: "2020", link: "/pstudyware/Documents/Statements/AMC PnL 2020.pdf" },
-    { year: "2019", link: "/pstudyware/Documents/Statements/AMC PnL 2019.pdf" },
-    { year: "2018", link: "/pstudyware/Documents/Statements/AMC PnL 2018.pdf" },
-    { year: "2017", link: "/pstudyware/Documents/Statements/AMC PnL 2017.pdf" },
-    { year: "2016", link: "/pstudyware/Documents/Statements/AMC PnL 2016.pdf" },
-  ];
 
   // Donor level configurations
   const donorLevels = {
@@ -386,11 +385,11 @@ const Donate = () => {
                 </Typography>
 
                 <Box sx={{ mt: 2 }}>
-                  {financialReports.map((report, index) => (
+                  {financialReportYears.map((year, index) => (
                     <Box
-                      key={report.year}
+                      key={year}
                       component="a"
-                      href={report.link}
+                      href={getFinancialStatementUrl(year)}
                       target="_blank"
                       rel="noopener noreferrer"
                       sx={{
@@ -399,7 +398,7 @@ const Donate = () => {
                         py: 1.5,
                         textDecoration: "none",
                         borderBottom:
-                          index < financialReports.length - 1
+                          index < financialReportYears.length - 1
                             ? "1px solid #e0e0e0"
                             : "none",
                         cursor: "pointer",
@@ -423,7 +422,7 @@ const Donate = () => {
                           flex: 1,
                         }}
                       >
-                        {report.year} Statement
+                        {year} Statement
                       </Typography>
                     </Box>
                   ))}
