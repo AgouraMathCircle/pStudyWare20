@@ -36,43 +36,42 @@ const OnlineExamSection = ({ loading = false }) => {
         <>
       <Alert severity="warning" icon={<WarningIcon />} sx={{ mb: 1.5 }}>
         <Typography variant="body1" sx={{ mb: 0.75, fontWeight: 600 }}>
-          OnSite Students
+          Onsite Students
         </Typography>
         <Typography variant="body2">
-          The Spring Semester OnSite Final Exam for Agoura Math Circle is scheduled
-          for Saturday, May 16th, from 12:00 PM PST to 2:00 PM PST In-Person (El
-          Camino Real High School, Woodland Hills). It is mandatory for all
+          The Fall Semester Onsite Final Exam for Agoura Math Circle is scheduled
+          for Saturday, December 19, 2026, from 2 PM to 4 PM PST. It will be held
+          in person at El Camino Real High School in Woodland Hills. It is mandatory for all
           students. By participating in the final exam, you will receive priority
-          in next year&apos;s registration process.
+          in the next semester&apos;s registration process.
         </Typography>
       </Alert>
 
       <Alert severity="error" icon={<WarningIcon />} sx={{ mb: 1.5 }}>
         <Typography variant="body1" sx={{ mb: 0.75, fontWeight: 600 }}>
-          OnLine Students
+          Online Students
         </Typography>
         <Typography variant="body2" sx={{ mb: 0.75 }}>
-          The Spring Semester Online Final Exam for Agoura Math Circle is scheduled
-          for Saturday, May 16th, from 12:00 PM PST to 2:00 PM PST. This final exam
+          The Fall Semester Online Final Exam for Agoura Math Circle is scheduled
+          for Saturday, December 19, 2026, from 2 PM to 4 PM PST. The final exam
           will be conducted online via Zoom.
         </Typography>
         <Typography variant="body2" sx={{ mb: 0.75 }}>
           The meeting information can be found on your dashboard, so please make
           sure to join the Zoom meeting at least 15 minutes prior to the start
-          time. It is mandatory for all students who missed the onsite exam to
-          take the final exam. By participating in the final exam, you will receive
-          priority in next year&apos;s registration process.
+          time. The exam is mandatory for all students. By participating in the
+          final exam, you will receive priority in the next semester&apos;s
+          registration process.
         </Typography>
         <Typography variant="body2" sx={{ mb: 0.75 }}>
-          Furthermore, we would like to announce that the top three scores in each
-          class will be awarded. The final exam will solely focus on the material
-          covered during the Spring Semester, including classwork, homework, and
-          quiz questions. Please note that access to any previous materials will not
-          be available during the exam period.
+          Students with the top three scores in each class will receive awards.
+          The final exam will cover only material from the Fall Semester,
+          including class materials, homework, and quiz questions. You will
+          not have access to any previous materials during the exam period.
         </Typography>
         <Typography variant="body2">
-          For the Spring 2026 Registration, it will open during the first week of
-          Aug 2025. You will receive an email notification regarding this.
+          Spring 2027 registration will open during the last week of December
+          2026. You will receive an email notification when registration opens.
         </Typography>
       </Alert>
 
